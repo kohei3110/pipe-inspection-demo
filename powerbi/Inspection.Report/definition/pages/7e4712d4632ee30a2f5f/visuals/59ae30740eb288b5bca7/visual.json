@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "59ae30740eb288b5bca7",
+  "position": {
+    "x": 976,
+    "y": 120,
+    "width": 920,
+    "height": 496,
+    "z": 3000,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "area"
+                }
+              },
+              "queryRef": "Points.area",
+              "nativeQueryRef": "area",
+              "displayName": "エリア"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "対象箇所数"
+                }
+              },
+              "queryRef": "Points.対象箇所数",
+              "nativeQueryRef": "対象箇所数",
+              "displayName": "対象箇所数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "検査実施数"
+                }
+              },
+              "queryRef": "Points.検査実施数",
+              "nativeQueryRef": "検査実施数",
+              "displayName": "検査実施数"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "検査率"
+                }
+              },
+              "queryRef": "Points.検査率",
+              "nativeQueryRef": "検査率",
+              "displayName": "検査率"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'全体俯瞰: metrics。データ版・基準日を確認してください。'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "Design Brief": {
+    "generated_by": "powerbi-report-design",
+    "contract_version": 1,
+    "mode": "greenfield",
+    "design_identity": {
+      "tone": "Operational engineering desk",
+      "signature": "Explicit state labels and immutable data-version context"
+    },
+    "color_map": [
+      {
+        "measure": "Points[対象箇所数]",
+        "color": "#145DA0",
+        "tint": "#DFECF5"
+      }
+    ],
+    "pages": [
+      {
+        "name": "全体俯瞰",
+        "role": "landing",
+        "archetype": "Operational",
+        "layout_variant": "C",
+        "variant_rationale": "Missing and conflicting inspection states require exception-first triage, not time-series monitoring.",
+        "layout_contract": {
+          "canvas": {
+            "width": 1920,
+            "height": 1080,
+            "margin": 32,
+            "gutter": 24,
+            "snap": 8
+          },
+          "grid": {
+            "columns": 12,
+            "rows": 12,
+            "regions": {
+              "header": [
+                1,
+                1,
+                9,
+                2
+              ],
+              "filters": [
+                9,
+                1,
+                13,
+                2
+              ],
+              "states": [
+                1,
+                2,
+                7,
+                8
+              ],
+              "metrics": [
+                7,
+                2,
+                13,
+                8
+              ],
+              "detail": [
+                1,
+                8,
+                13,
+                13
+              ]
+            }
+          },
+          "placements": [
+            {
+              "id": "page_title",
+              "region": "header",
+              "kind": "textbox",
+              "text": "検査状態を欠損・未検査と区別して把握する"
+            },
+            {
+              "id": "area",
+              "region": "filters",
+              "kind": "slicer",
+              "field_bindings": "Points[area]"
+            },
+            {
+              "id": "states",
+              "region": "states",
+              "kind": "barChart",
+              "field_bindings": {
+                "Category": "Points[statusLabel]",
+                "Y": "Points[対象箇所数]"
+              }
+            },
+            {
+              "id": "metrics",
+              "region": "metrics",
+              "kind": "pivotTable",
+              "field_bindings": {
+                "Rows": "Points[area]",
+                "Values": [
+                  "Points[対象箇所数]",
+                  "Points[検査実施数]",
+                  "Points[検査率]"
+                ]
+              }
+            },
+            {
+              "id": "detail",
+              "region": "detail",
+              "kind": "tableEx",
+              "field_bindings": [
+                "Points[pointId]",
+                "Points[statusLabel]",
+                "Points[asOf]",
+                "Points[snapshotId]"
+              ]
+            }
+          ],
+          "space_audit": {
+            "content_cell_count": 132,
+            "placed_cell_count": 132,
+            "empty_cell_pct": 0,
+            "unplaced_regions": [],
+            "largest_region": {
+              "name": "detail",
+              "pct_of_content": 45.45
+            },
+            "balance_rationale": "State composition and exact denominator metrics share the upper body; point-level data provenance occupies the remaining area."
+          }
+        }
+      },
+      {
+        "name": "位置・優先候補",
+        "role": "detail",
+        "archetype": "Analytical",
+        "layout_variant": "B",
+        "variant_rationale": "Local coordinates, rack/level separation and ranked candidates need side-by-side spatial and tabular inspection.",
+        "layout_contract": {
+          "canvas": {
+            "width": 1920,
+            "height": 1080,
+            "margin": 32,
+            "gutter": 24,
+            "snap": 8
+          },
+          "grid": {
+            "columns": 12,
+            "rows": 12,
+            "regions": {
+              "header": [
+                1,
+                1,
+                9,
+                2
+              ],
+              "filters": [
+                9,
+                1,
+                13,
+                2
+              ],
+              "location": [
+                1,
+                2,
+                7,
+                13
+              ],
+              "candidates": [
+                7,
+                2,
+                13,
+                13
+              ]
+            }
+          },
+          "placements": [
+            {
+              "id": "page_title",
+              "region": "header",
+              "kind": "textbox",
+              "text": "位置とルール根拠から追加確認候補を探す"
+            },
+            {
+              "id": "level",
+              "region": "filters",
+              "kind": "slicer",
+              "field_bindings": "Points[level]"
+            },
+            {
+              "id": "location",
+              "region": "location",
+              "kind": "scatterChart",
+              "field_bindings": {
+                "Category": "Points[pointId]",
+                "X": "Points[x]",
+                "Y": "Points[y]",
+                "Series": "Points[statusLabel]"
+              }
+            },
+            {
+              "id": "candidates",
+              "region": "candidates",
+              "kind": "tableEx",
+              "field_bindings": [
+                "Priority[pointId]",
+                "Priority[queue]",
+                "Priority[rank]",
+                "Priority[reasons]",
+                "Priority[missing]"
+              ]
+            }
+          ],
+          "space_audit": {
+            "content_cell_count": 132,
+            "placed_cell_count": 132,
+            "empty_cell_pct": 0,
+            "unplaced_regions": [],
+            "largest_region": {
+              "name": "location",
+              "pct_of_content": 50
+            },
+            "balance_rationale": "Equal spatial and exact-reason surfaces; missing coordinates remain discoverable in tables and must not be interpreted as excluded."
+          }
+        }
+      },
+      {
+        "name": "履歴・根拠",
+        "role": "detail",
+        "archetype": "Comparative",
+        "layout_variant": "B",
+        "variant_rationale": "Few irregular inspection dates make exact historical rows more useful than interpolated trends.",
+        "layout_contract": {
+          "canvas": {
+            "width": 1920,
+            "height": 1080,
+            "margin": 32,
+            "gutter": 24,
+            "snap": 8
+          },
+          "grid": {
+            "columns": 12,
+            "rows": 12,
+            "regions": {
+              "header": [
+                1,
+                1,
+                9,
+                2
+              ],
+              "filters": [
+                9,
+                1,
+                13,
+                2
+              ],
+              "comparison": [
+                1,
+                2,
+                13,
+                6
+              ],
+              "history": [
+                1,
+                6,
+                13,
+                13
+              ]
+            }
+          },
+          "placements": [
+            {
+              "id": "page_title",
+              "region": "header",
+              "kind": "textbox",
+              "text": "比較可能性と原本を確認して判断する"
+            },
+            {
+              "id": "point",
+              "region": "filters",
+              "kind": "slicer",
+              "field_bindings": "Points[pointId]"
+            },
+            {
+              "id": "comparison",
+              "region": "comparison",
+              "kind": "tableEx",
+              "field_bindings": [
+                "Points[pointId]",
+                "Points[latestDate]",
+                "Points[previousDate]",
+                "Points[comparison]",
+                "Points[change]"
+              ]
+            },
+            {
+              "id": "history",
+              "region": "history",
+              "kind": "tableEx",
+              "field_bindings": [
+                "Events[pointId]",
+                "Events[inspectedAt]",
+                "Events[originalGrade]",
+                "Events[method]",
+                "Events[documentId]",
+                "Events[documentVersion]",
+                "Events[evidenceUrl]"
+              ]
+            }
+          ],
+          "space_audit": {
+            "content_cell_count": 132,
+            "placed_cell_count": 132,
+            "empty_cell_pct": 0,
+            "unplaced_regions": [],
+            "largest_region": {
+              "name": "history",
+              "pct_of_content": 63.64
+            },
+            "balance_rationale": "Historical records and evidence take priority over compact current-versus-previous context."
+          }
+        }
+      }
+    ]
+  }
+}

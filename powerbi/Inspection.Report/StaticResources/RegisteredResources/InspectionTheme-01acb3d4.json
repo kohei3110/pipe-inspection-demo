@@ -1,0 +1,70 @@
+{
+  "name": "InspectionTheme-01acb3d4.json",
+  "dataColors": [
+    "#145DA0",
+    "#A54800",
+    "#6B4C9A",
+    "#007F82",
+    "#4D5966",
+    "#993D4B"
+  ],
+  "foreground": "#172B4D",
+  "background": "#F3F6FA",
+  "tableAccent": "#145DA0",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 16,
+      "color": "#172B4D"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#172B4D"
+    }
+  },
+  "visualStyles": {
+    "textbox": {
+      "*": {
+        "padding": [
+          {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "autoSizeColumnWidth": true,
+            "columnAdjustment": "growToFit"
+          }
+        ]
+      }
+    }
+  }
+}

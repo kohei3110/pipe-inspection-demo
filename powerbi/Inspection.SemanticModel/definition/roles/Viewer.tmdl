@@ -1,0 +1,6 @@
+role Viewer
+	modelPermission: read
+
+	tablePermission UserAccess = LOWER('UserAccess'[upn]) = LOWER(USERPRINCIPALNAME())
+
+	tablePermission Points = 'Points'[area] IN SELECTCOLUMNS(FILTER('UserAccess', LOWER('UserAccess'[upn]) = LOWER(USERPRINCIPALNAME())), "AllowedArea", 'UserAccess'[area])

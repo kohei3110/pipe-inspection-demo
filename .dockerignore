@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.azure
+.env*
+env
+data
+artifacts
+powerbi
+appPackage

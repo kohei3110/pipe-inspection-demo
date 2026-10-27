@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+dist/
+.env
+.env.*
+!.env.example
+.localConfigs
+.azure/*
+!.azure/deployment-plan.md
+artifacts/
+data/published/
+env/*.user
+appPackage/build/
+*.log
+powerbi/.pbi/

@@ -1,0 +1,23 @@
+/// Synthetic immutable snapshot e5a7aac6be1eb39edaf37d4f1d51a828a3ef57ff68c413f25bd0f0f43f3e88ec. Never use for real safety decisions.
+table UserAccess
+	isHidden
+
+	column upn
+		dataType: string
+		summarizeBy: none
+		sourceColumn: upn
+
+	column area
+		dataType: string
+		summarizeBy: none
+		sourceColumn: area
+
+	partition UserAccess = m
+		mode: import
+		source =
+			let
+				Rows = Json.Document(Binary.FromText("W10=", BinaryEncoding.Base64)),
+				Source = Table.FromRecords(Rows, {"upn","area"}, MissingField.UseNull),
+				Typed = Table.TransformColumnTypes(Source, {{"upn", type text}, {"area", type text}}, "en-US")
+			in
+				Typed

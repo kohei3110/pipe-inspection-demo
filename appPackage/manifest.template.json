@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "0.1.0",
+  "developer": { "name": "配管設備保全支援デモ" },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "name": { "short": "配管検査デモ", "full": "配管設備保全支援エージェント（合成データ専用）" },
+  "description": {
+    "short": "合成検査データの分布・比較・根拠・追加検査優先候補を照会します。",
+    "full": "Microsoft FoundryとContainer Appsを使うカスタムエンジンエージェントです。合成データのみを扱い、条件・基準日・データ版・根拠を示します。未検査や情報不足を安全扱いせず、保安判断・検査省略・設備操作・予測は行いません。例：エリアAの分布、A-01の根拠、エリアAの優先候補。"
+  },
+  "accentColor": "#145DA0",
+  "supportsChannelFeatures": "tier1",
+  "permissions": ["identity"]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": { "value": "${AZURE_ENV_NAME}" },
+    "location": { "value": "${AZURE_LOCATION}" },
+    "containerEnvironmentResourceId": { "value": "${AZURE_CONTAINER_ENVIRONMENT_RESOURCE_ID}" },
+    "registryServer": { "value": "${AZURE_CONTAINER_REGISTRY_ENDPOINT}" },
+    "managedIdentityResourceId": { "value": "${AZURE_MANAGED_IDENTITY_RESOURCE_ID}" },
+    "managedIdentityClientId": { "value": "${AZURE_CLIENT_ID}" },
+    "tenantId": { "value": "${AZURE_TENANT_ID}" },
+    "agentImage": { "value": "${AZURE_AGENT_IMAGE}" },
+    "foundryBaseUrl": { "value": "${FOUNDRY_BASE_URL}" },
+    "foundryModel": { "value": "${FOUNDRY_MODEL}" },
+    "storageAccountUrl": { "value": "${STORAGE_ACCOUNT_URL}" },
+    "storageContainer": { "value": "${STORAGE_CONTAINER}" },
+    "snapshotBlob": { "value": "${SNAPSHOT_BLOB}" },
+    "evidenceAudience": { "value": "${EVIDENCE_AUDIENCE}" },
+    "accessPolicyJson": { "value": "${ACCESS_POLICY_JSON}" }
+  }
+}

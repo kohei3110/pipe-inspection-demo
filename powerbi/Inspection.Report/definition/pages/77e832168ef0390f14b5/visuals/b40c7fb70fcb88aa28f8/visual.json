@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b40c7fb70fcb88aa28f8",
+  "position": {
+    "x": 32,
+    "y": 464,
+    "width": 1856,
+    "height": 584,
+    "z": 3000,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "pointId"
+                }
+              },
+              "queryRef": "Events.pointId",
+              "nativeQueryRef": "pointId",
+              "displayName": "検査箇所"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "inspectedAt"
+                }
+              },
+              "queryRef": "Events.inspectedAt",
+              "nativeQueryRef": "inspectedAt",
+              "displayName": "検査日"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "originalGrade"
+                }
+              },
+              "queryRef": "Events.originalGrade",
+              "nativeQueryRef": "originalGrade",
+              "displayName": "原グレード"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "method"
+                }
+              },
+              "queryRef": "Events.method",
+              "nativeQueryRef": "method",
+              "displayName": "検査方法"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "documentId"
+                }
+              },
+              "queryRef": "Events.documentId",
+              "nativeQueryRef": "documentId",
+              "displayName": "原本ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "documentVersion"
+                }
+              },
+              "queryRef": "Events.documentVersion",
+              "nativeQueryRef": "documentVersion",
+              "displayName": "原本版"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Events"
+                    }
+                  },
+                  "Property": "evidenceUrl"
+                }
+              },
+              "queryRef": "Events.evidenceUrl",
+              "nativeQueryRef": "evidenceUrl",
+              "displayName": "根拠リンク"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'履歴・根拠: history。データ版・基準日を確認してください。'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

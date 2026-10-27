@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "f597d75ac7087e3a101c",
+  "position": {
+    "x": 32,
+    "y": 120,
+    "width": 920,
+    "height": 928,
+    "z": 2000,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "pointId"
+                }
+              },
+              "queryRef": "Points.pointId",
+              "nativeQueryRef": "pointId",
+              "displayName": "検査箇所"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Points"
+                        }
+                      },
+                      "Property": "x"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Points.x",
+              "nativeQueryRef": "x",
+              "displayName": "構内X座標"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Points"
+                        }
+                      },
+                      "Property": "y"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Points.y",
+              "nativeQueryRef": "y",
+              "displayName": "構内Y座標"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "statusLabel"
+                }
+              },
+              "queryRef": "Points.statusLabel",
+              "nativeQueryRef": "statusLabel",
+              "displayName": "検査状態・外観グレード"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'位置・優先候補: location。データ版・基準日を確認してください。'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

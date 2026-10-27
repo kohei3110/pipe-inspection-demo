@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "0bf1ef90247c77fffb63",
+  "position": {
+    "x": 32,
+    "y": 120,
+    "width": 920,
+    "height": 496,
+    "z": 2000,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "statusLabel"
+                }
+              },
+              "queryRef": "Points.statusLabel",
+              "nativeQueryRef": "statusLabel",
+              "displayName": "検査状態・外観グレード"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "対象箇所数"
+                }
+              },
+              "queryRef": "Points.対象箇所数",
+              "nativeQueryRef": "対象箇所数",
+              "displayName": "対象箇所数"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#145DA0'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'全体俯瞰: states。データ版・基準日を確認してください。'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "e7784bb7858143808fff",
+  "position": {
+    "x": 976,
+    "y": 120,
+    "width": 920,
+    "height": 928,
+    "z": 3000,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority"
+                    }
+                  },
+                  "Property": "pointId"
+                }
+              },
+              "queryRef": "Priority.pointId",
+              "nativeQueryRef": "pointId",
+              "displayName": "検査箇所"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority"
+                    }
+                  },
+                  "Property": "queue"
+                }
+              },
+              "queryRef": "Priority.queue",
+              "nativeQueryRef": "queue",
+              "displayName": "確認区分"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority"
+                    }
+                  },
+                  "Property": "rank"
+                }
+              },
+              "queryRef": "Priority.rank",
+              "nativeQueryRef": "rank",
+              "displayName": "順位"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority"
+                    }
+                  },
+                  "Property": "reasons"
+                }
+              },
+              "queryRef": "Priority.reasons",
+              "nativeQueryRef": "reasons",
+              "displayName": "適用理由"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Priority"
+                    }
+                  },
+                  "Property": "missing"
+                }
+              },
+              "queryRef": "Priority.missing",
+              "nativeQueryRef": "missing",
+              "displayName": "不足項目"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'位置・優先候補: candidates。データ版・基準日を確認してください。'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

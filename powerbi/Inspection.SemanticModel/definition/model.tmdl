@@ -1,0 +1,12 @@
+model Model
+	culture: ja-JP
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	discourageImplicitMeasures
+
+ref table Points
+ref table Events
+ref table Priority
+ref table UserAccess
+ref table Dates
+ref role Viewer

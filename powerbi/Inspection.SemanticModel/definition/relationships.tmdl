@@ -1,0 +1,11 @@
+relationship EventsPoints
+	fromColumn: Events.pointId
+	toColumn: Points.pointId
+
+relationship PriorityPoints
+	fromColumn: Priority.pointId
+	toColumn: Points.pointId
+
+relationship EventsDates
+	fromColumn: Events.inspectedAt
+	toColumn: Dates.Date

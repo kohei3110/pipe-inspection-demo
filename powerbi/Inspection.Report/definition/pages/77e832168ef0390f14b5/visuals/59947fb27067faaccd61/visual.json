@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "59947fb27067faaccd61",
+  "position": {
+    "x": 32,
+    "y": 120,
+    "width": 1856,
+    "height": 320,
+    "z": 2000,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "pointId"
+                }
+              },
+              "queryRef": "Points.pointId",
+              "nativeQueryRef": "pointId",
+              "displayName": "検査箇所"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "latestDate"
+                }
+              },
+              "queryRef": "Points.latestDate",
+              "nativeQueryRef": "latestDate",
+              "displayName": "最新検査日"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "previousDate"
+                }
+              },
+              "queryRef": "Points.previousDate",
+              "nativeQueryRef": "previousDate",
+              "displayName": "前回検査日"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "comparison"
+                }
+              },
+              "queryRef": "Points.comparison",
+              "nativeQueryRef": "comparison",
+              "displayName": "比較可否"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Points"
+                    }
+                  },
+                  "Property": "change"
+                }
+              },
+              "queryRef": "Points.change",
+              "nativeQueryRef": "change",
+              "displayName": "比較可能な変化"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'履歴・根拠: comparison。データ版・基準日を確認してください。'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

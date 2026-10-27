@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "配管検査デモ"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4f31624-68d3-3399-c23c-67e6de106e8a"
+  }
+}

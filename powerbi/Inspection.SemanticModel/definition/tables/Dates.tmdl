@@ -1,0 +1,12 @@
+table Dates
+	dataCategory: Time
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: Date
+	partition Dates = m
+		mode: import
+		source =
+			Table.TransformColumnTypes(Table.FromList(List.Dates(#date(2024,1,1), Duration.Days(#date(2026,10,01) - #date(2024,1,1)) + 1, #duration(1,0,0,0)), Splitter.SplitByNothing(), {"Date"}), {{"Date", type date}})
